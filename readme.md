@@ -70,6 +70,7 @@ Movie-Details/
 The main objective of this project is to understand how JavaScript Fetch API works, how to retrieve data from an external API, convert JSON responses into JavaScript objects, and dynamically display information on a webpage.
 
 ## 👨‍💻 Author
+By Prasanna
 
 Developed as a learning project to practice frontend web development and API integration.
 
