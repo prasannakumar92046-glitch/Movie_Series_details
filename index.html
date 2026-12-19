@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Details</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            margin: 0;
+            padding: 5px;
+        }
+
+        .banner {
+            background-image:url('https://images.pexels.com/photos/7991579/pexels-photo-7991579.jpeg');
+
+            background-position: center center;
+            background-size: cover;
+            background-repeat: no-repeat;
+
+            min-height: 100vh;
+        }
+
+        div {
+            text-align: center;
+            color: black;
+        }
+
+        #na1 {
+            color: rgb(6, 6, 6);
+        }
+
+        input {
+            padding: 10px;
+            margin: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid black;
+        }
+
+        img {
+            width: 120px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="banner">
+        <div style="background-color: aquamarine;">
+            <h1>🎬Movie And Series Details</h1><hr>
+        </div>
+
+        <br><h3>Get details of movies or series you want!</h3><br>
+
+        <label id="na1"><h4> Name of movie or series:</h4></label>
+        <br>
+
+        <input
+            type="text"
+            id="movieName"
+            placeholder="Movie or Series name"
+        >
+
+        <button onclick="getMovie()">Search</button>
+
+        <table>
+            <thead bgcolor="orange">
+                <tr>
+                    <th>Title</th>
+                    <th>Year</th>
+                    <th>Director</th>
+                    <th>Actors</th>
+                    <th>Language</th>
+                    <th>Awards</th>
+                    <th>collection</th>
+                    <th>Description</th>
+                    <th>Poster</th>
+                </tr>
+            </thead>
+
+            <tbody id="movieDetails" bgcolor="lightgreen">
+                <tr>
+                    <td colspan="9">Search for a movie!</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <script>
+
+        async function getMovie() {
+
+            // Get movie name from input
+            let movieName = document.getElementById("movieName").value;
+
+            // Check whether input is empty
+            if (movieName === "") {
+                alert("Please enter a movie name");
+                return;
+            }
+
+            // API URL
+            let url = `https://www.omdbapi.com/?t=${encodeURIComponent(movieName)}&apikey=649496f3`;
+
+            try {
+
+                // Fetch data from API
+                let res = await fetch(url);
+
+                // Convert response into JSON
+                let data = await res.json();
+
+                console.log(data);
+
+                // Check whether movie is found
+                if (data.Response === "True") {
+
+                    // Display movie details
+                    document.getElementById("movieDetails").innerHTML = `
+                        <tr>
+                            <td>${data.Title}</td>
+                            <td>${data.Year}</td>
+                            <td>${data.Director}</td>
+                            <td>${data.Actors}</td>
+                            <td>${data.Language}</td>
+                            <td>${data.Awards}</td>
+                            <td>${data.BoxOffice}</td>
+                            <td>${data.Plot}</td>
+                            <td>
+                                <img src="${data.Poster}" alt="Movie Poster">
+                            </td>
+                        </tr>
+                    `;
+
+                } else {
+
+                    alert("Movie Not Found");
+
+                    document.getElementById("movieDetails").innerHTML = `
+                        <tr>
+                            <td colspan="9">Movie Not Found</td>
+                        </tr>
+                    `;
+
+                }
+
+            } catch (error) {
+
+                console.log("Error Fetching Data", error);
+                alert("Something went wrong!");
+
+            }
+        }
+
+    </script>
+
+</body>
+</html>
